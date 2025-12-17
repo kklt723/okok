@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>给张慧莹的生日惊喜</title>
+    <style>
+        /* 【新增】覆盖全屏的初始音乐启动界面 */
+        #musicStarter {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(255, 182, 193, 0.95); /* 半透明浅粉底 */
+            z-index: 100000; /* 最高层级 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #d63384;
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+        }
+        #musicStarter h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        #musicStarter p {
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+        #startButton {
+            padding: 15px 50px;
+            font-size: 22px;
+            background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        #startButton:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.6);
+        }
+        
+        /* 原有样式 */
+        .tip-window {
+            position: absolute;
+            width: 250px;
+            height: 60px;
+            border: none;
+            border-radius: 8px;
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            z-index: 9999;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .tip-content {
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+            font-size: 16px;
+            text-align: center;
+            line-height: 60px;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .final-tip {
+            font-weight: bold;
+            font-size: 20px;
+            color: white;
+            z-index: 10000;
+            background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+            border: 2px solid #fff;
+        }
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9998;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: none; /* 初始隐藏 */
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .music-control:hover {
+            background-color: white;
+            transform: scale(1.1);
+        }
+        .music-icon {
+            font-size: 28px;
+            color: #ff6b6b;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: lightpink;
+            font-family: '微软雅黑', 'Microsoft YaHei', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. 音乐启动界面（最先看到） -->
+    <div id="musicStarter">
+        <h2>🎵 张慧莹的专属礼物 🎂</h2>
+        <p>点击下方按钮！！！</p>
+        <button id="startButton">✨ 启动！！！ ✨</button>
+    </div>
+
+    <!-- 2. 音乐控制按钮（启动后显示） -->
+    <div class="music-control" id="musicBtn">
+        <div class="music-icon">⏸️</div>
+    </div>
+
+    <!-- 3. 音频元素 -->
+    <audio id="backgroundMusic" loop>
+        <source src="零距离的思念.mp3" type="audio/mpeg">
+        您的浏览器不支持音频元素。
+    </audio>
+
+    <script>
+        // 核心逻辑：必须先点击启动按钮，才能进入祝福页面
+        const startButton = document.getElementById('startButton');
+        const musicStarter = document.getElementById('musicStarter');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        
+        // 添加点击音效（可选）
+        const clickSound = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ');
+
+        startButton.addEventListener('click', function() {
+            // 播放点击音效
+            clickSound.play().catch(e => console.log("点击音效播放失败"));
+            
+            // 1. 播放音乐
+            backgroundMusic.play().then(() => {
+                console.log("音乐开始播放");
+            }).catch(error => {
+                console.log("音乐播放失败:", error);
+                // 如果自动播放失败，提示用户
+                alert("请点击页面任意位置或按钮来播放音乐");
+            });
+            
+            // 2. 隐藏启动界面
+            musicStarter.style.display = 'none';
+            // 3. 显示常驻音乐控制按钮
+            musicBtn.style.display = 'flex';
+            // 4. 开始执行原有的弹窗祝福程序
+            startBirthdaySurprise();
+        });
+
+        // 原有的弹窗祝福程序函数 - 完整版
+        function startBirthdaySurprise() {
+            console.log("开始弹窗祝福程序");
+            
+            // 温馨提示语列表
+            const tips = [
+                '张慧莹', '生日快乐', '多喝水哦~','保持开心呢','每天都要元气满满','记得吃水果','保持好心情','好好爱自己','我想你了','期待见面','梦想成真','顺顺利利','大大方方','天冷多加衣','按时吃饭','升本成功','烦恼消失','乐乐呵呵的','多喝热水','冬至快乐','不许失约','不许熬夜'
+            ];
+
+            // 普通弹窗背景色列表（移除 lightpink，避免与背景色相同）
+            const bgColors = [
+                'skyblue', 'lightgreen', 'lavender', 'lightyellow',
+                'plum', 'coral', 'bisque', 'aquamarine', 'mistyrose', 'honeydew'
+            ];
+
+            const windowCount = 80; // 减少弹窗数量，改为80个（原来是200个）
+            const interval = 150;   // 增加间隔时间，改为150毫秒（原来是50毫秒）
+            const displayTime = 8000; // 延长显示时间，改为8秒（原来是5秒）
+
+            // 显示弹窗函数（区分普通/最终弹窗）
+            function showWarnTip(isFinal = false) {
+                const tipWindow = document.createElement('div');
+                tipWindow.className = 'tip-window';
+
+                if (isFinal) {
+                    tipWindow.classList.add('final-tip');
+                }
+
+                const screenWidth = window.innerWidth;
+                const screenHeight = window.innerHeight;
+                const windowWidth = 250;
+                const windowHeight = 60;
+
+                // 最终弹窗固定在屏幕正中间
+                if (isFinal) {
+                    const centerX = Math.floor((screenWidth - windowWidth) / 2);
+                    const centerY = Math.floor((screenHeight - windowHeight) / 2);
+                    tipWindow.style.left = `${centerX}px`;
+                    tipWindow.style.top = `${centerY}px`;
+                } else {
+                    // 普通弹窗随机位置
+                    const randomX = Math.floor(Math.random() * (screenWidth - windowWidth));
+                    const randomY = Math.floor(Math.random() * (screenHeight - windowHeight));
+                    tipWindow.style.left = `${randomX}px`;
+                    tipWindow.style.top = `${randomY}px`;
+                    tipWindow.style.backgroundColor = bgColors[Math.floor(Math.random() * bgColors.length)];
+                }
+
+                const tipText = document.createElement('p');
+                tipText.className = 'tip-content';
+                tipText.textContent = isFinal ? '生日快乐！！！' : tips[Math.floor(Math.random() * tips.length)];
+
+                tipWindow.appendChild(tipText);
+                document.body.appendChild(tipWindow);
+
+                // 普通弹窗8秒后自动关闭，最终弹窗永久保留
+                if (!isFinal) {
+                    setTimeout(() => {
+                        if (tipWindow.parentNode === document.body) {
+                            document.body.removeChild(tipWindow);
+                        }
+                    }, displayTime); // 使用新的显示时间
+                }
+            }
+
+            // 批量创建普通弹窗（每150毫秒一个，速度变慢）
+            for (let i = 0; i < windowCount; i++) {
+                setTimeout(() => {
+                    showWarnTip(false);
+                }, i * interval); // 使用新的间隔时间
+            }
+
+            // 计算最终弹窗出现时间：所有普通弹窗显示完成 + 显示时间后
+            // 公式：窗口数量 × 间隔时间 + 显示时间
+            const finalPopupTime = windowCount * interval + displayTime;
+            setTimeout(() => {
+                showWarnTip(true);
+            }, finalPopupTime);
+        }
+
+        // 音乐控制按钮逻辑
+        let isMusicPlaying = true;
+        musicBtn.addEventListener('click', function() {
+            if (isMusicPlaying) {
+                backgroundMusic.pause();
+                musicBtn.innerHTML = '<div class="music-icon">▶️</div>';
+                isMusicPlaying = false;
+            } else {
+                backgroundMusic.play();
+                musicBtn.innerHTML = '<div class="music-icon">⏸️</div>';
+                isMusicPlaying = true;
+            }
+        });
+        
+        // 添加页面点击事件，解决一些浏览器的自动播放限制
+        document.body.addEventListener('click', function() {
+            // 如果音乐还没开始播放，尝试播放
+            if (backgroundMusic.paused && musicStarter.style.display !== 'none') {
+                // 这个点击会触发startButton的点击事件
+            }
+        });
+    </script>
+</body>
+</html>
